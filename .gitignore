@@ -5,7 +5,5 @@ obj/
 .idea/
 *.zip
 
-# Staged by the Release build (PrepareThunderstore target) from the repo root.
-thunderstore/FreeCam.dll
-thunderstore/README.md
-thunderstore/CHANGELOG.md
+# tcli build output (thunderstore.toml)
+build/

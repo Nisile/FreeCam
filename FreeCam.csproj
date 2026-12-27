@@ -44,12 +44,4 @@
     <Message Importance="high" Text="$(AssemblyName) deployed to $(PluginDeployDir)" />
   </Target>
 
-  <!-- Release builds also stage the Thunderstore package files in .\thunderstore
-       (README.md and CHANGELOG.md are copied from the repo root, FreeCam.dll from bin\Release). -->
-  <Target Name="PrepareThunderstore" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
-    <Copy SourceFiles="$(TargetPath);README.md;CHANGELOG.md"
-          DestinationFolder="thunderstore" SkipUnchangedFiles="true" />
-    <Message Importance="high" Text="Thunderstore staging updated: $(MSBuildProjectDirectory)\thunderstore" />
-  </Target>
-
 </Project>

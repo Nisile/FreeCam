@@ -7,6 +7,10 @@
 `ICameraStateProvider` — тот же механизм, который игра использует в катсценах.
 Стоимость кадра остаётся такой же, как в обычной игре.
 
+> **Об авторстве:** мод создан исключительно силами ИИ — весь код сгенерирован
+> ИИ-ассистентом, автор не писал код вручную. Роль автора: постановка задач,
+> тестирование в игре и публикация. Исходный код открыт под лицензией MIT.
+
 ## Возможности
 
 - Свободный полёт камеры: движение, ускорение, чувствительность, FOV и крен.
@@ -102,18 +106,20 @@ Debug-сборка автоматически копирует `FreeCam.dll` и 
 `FreeCam Dev`, если он существует. Путь меняется свойством `ProfileDir`, отключить
 копирование можно флагом `-p:DeployToProfile=false`.
 
-Release-сборка дополнительно готовит папку `thunderstore/` к публикации: кладёт туда
-`FreeCam.dll`, `README.md` и `CHANGELOG.md`.
+Release-сборка собирает `bin/Release/FreeCam.dll`. Пакет для Thunderstore собирается и
+публикуется через [thunderstore-cli](https://github.com/thunderstore-io/thunderstore-cli)
+(`dotnet tool install -g tcli`); настройки пакета лежат в `thunderstore.toml`, иконка —
+в `thunderstore/icon.png`:
 
 ```powershell
 dotnet build -c Release -p:DeployToProfile=false
-cd thunderstore
-tcli publish --token <токен>
+tcli build                      # проверить пакет: build/Nisile-FreeCam-1.0.0.zip
+tcli publish --token <токен>    # или переменная окружения TCLI_AUTH_TOKEN
 ```
 
-Для публикации нужны `manifest.json`, `icon.png` (256×256) и
-[thunderstore-cli](https://github.com/thunderstore-io/thunderstore-cli)
-(`dotnet tool install -g tcli`).
+Токен — это сервисный аккаунт команды из настроек Thunderstore
+(`Settings → Teams → Nisile → Service Accounts`). При каждом релизе обновляйте версию
+в `FreeCam.csproj`, `FreeCamPlugin.cs` и `thunderstore.toml`.
 
 ## Лицензия
 

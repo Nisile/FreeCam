@@ -1,0 +1,33 @@
+[config]
+schemaVersion = "0.0.1"
+
+[package]
+namespace = "Nisile"
+name = "FreeCam"
+versionNumber = "1.0.0"
+description = "Lightweight free camera that reuses the game camera instead of rendering a second one, so it costs no extra FPS. Freeze time, step frames, toggle outlines and mob spawns, hide the HUD, and place a chroma-key backdrop for photos."
+websiteUrl = "https://github.com/Nisile/FreeCam"
+containsNsfwContent = false
+
+[package.dependencies]
+"bbepis-BepInExPack" = "5.4.2122"
+
+[build]
+icon = "./thunderstore/icon.png"
+readme = "./README.md"
+outdir = "./build"
+
+[[build.copy]]
+source = "./CHANGELOG.md"
+target = "CHANGELOG.md"
+
+[[build.copy]]
+source = "./bin/Release/FreeCam.dll"
+target = "FreeCam.dll"
+
+[publish]
+repository = "https://thunderstore.io"
+communities = ["riskofrain2"]
+
+[publish.categories]
+riskofrain2 = ["mods", "client-side"]
