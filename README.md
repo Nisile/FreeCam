@@ -1,5 +1,137 @@
 # FreeCam
 
+A lightweight free camera for Risk of Rain 2: take photos, explore levels and shoot
+without losing FPS.
+
+The mod does not create a second camera or add extra render passes. Instead, it takes
+over the game's own camera through `CameraRigController.SetOverrideCam` and
+`ICameraStateProvider` — the same mechanism the game uses for cutscenes. The frame cost
+stays the same as in normal play.
+
+> **Authorship disclosure:** this mod was created entirely by AI — all code was generated
+> by an AI assistant; the author did not write any code by hand. The author's role was
+> setting requirements, in-game testing and publishing. The source code is open under the
+> MIT license.
+
+## Features
+
+- Free camera flight: movement, boost, look sensitivity, FOV and roll.
+- Automatic world freeze when FreeCam is enabled in singleplayer, plus frame-by-frame stepping.
+- Player control is blocked and the HUD/crosshair can be hidden while the camera is active.
+- Character fade near the camera is disabled — characters no longer disappear up close.
+- Toggle for interactable outlines near the player.
+- Toggle for monster spawning via the game's `director_combat_disable` convar.
+- Photo chroma key: a flat single-colour screen (green, blue, magenta) placed in front of the camera.
+- Compact debug overlay.
+- All toggle keys and settings are configurable in the config file; with
+  [RiskOfOptions](https://thunderstore.io/package/Rune580/Risk_Of_Options/) installed they
+  are also available in the in-game Mod Options menu.
+
+## Requirements
+
+- Risk of Rain 2
+- [BepInExPack 5.4.2122+](https://thunderstore.io/package/bbepis/BepInExPack/)
+- Optional: [RiskOfOptions](https://thunderstore.io/package/Rune580/Risk_Of_Options/) 2.8.6+
+
+## Installation
+
+**Via Thunderstore / r2modman (recommended):** find FreeCam on Thunderstore and install it
+into your profile — the BepInExPack dependency is installed automatically.
+
+**Manually:** copy `FreeCam.dll` to `BepInEx/plugins/FreeCam/FreeCam.dll` in your profile
+(or in the game folder with BepInEx).
+
+After launch, the BepInEx log should contain `FreeCam 1.0.0 loaded`.
+
+## Controls
+
+| Key | Action |
+|---|---|
+| `F6` | turn FreeCam on / off (in singleplayer the world is frozen immediately) |
+| `F7` | freeze / unfreeze the world manually (singleplayer only) |
+| `Right Arrow` | advance the frozen world by one frame |
+| `F` | reset camera roll (level the horizon) |
+| `Up Arrow` | turn interactable outlines on / off |
+| `Down Arrow` | turn monster spawning on / off |
+| `F8` | show / hide the debug overlay |
+| `F9` | place / remove the chroma-key screen |
+| `F10` | cycle chroma-key colour: `#00FF00` → `#00B140` → `#0000FF` → `#0047BB` → `#FF00FF` |
+| `W` `A` `S` `D` | move |
+| `Space` / `E` | move up |
+| `Ctrl` / `Q` | move down |
+| `Shift` | boost |
+| `Shift` + scroll | flight speed |
+| `Alt` + scroll | field of view (FOV) |
+| Mouse | look around |
+| `R` + mouse | roll the camera around its view axis |
+
+The toggles (`F6`–`F10`, the arrow keys and `F` for roll reset) work at any time, including
+outside FreeCam, and can be rebound in the config (`[Controls]`) or in RiskOfOptions.
+Movement keys are hard-coded and cannot be rebound.
+
+## Configuration
+
+File: `BepInEx/config/com.nisile.freecam.cfg`.
+
+- `[Controls]` — toggle keybinds.
+- `[Movement]` — base speed, boost multiplier, look sensitivity, invert Y, scroll speed step,
+  roll sensitivity and invert roll.
+- `[Camera]` — FOV step and hide HUD.
+- `[ChromaKey]` — chroma-key placement distance.
+- `[Debug]` — whether the debug overlay is shown at startup.
+
+With RiskOfOptions installed, all settings and keybinds are available in the Mod Options
+menu and changes apply immediately.
+
+## Notes
+
+- The mod is client-side: in multiplayer only you see the free camera. World freeze works
+  in singleplayer only — in multiplayer FreeCam turns on without freezing. The outline and
+  monster-spawn toggles are intended for singleplayer or when you are the host.
+- The chroma-key screen stays in the world where it was placed: after `F9` you can fly
+  around it and shoot the character between the camera and the screen. Pressing `F9` again
+  removes the screen, `F10` changes its colour.
+- Outline and monster spawning are independent toggles: entering or leaving FreeCam does
+  not change their state.
+- To keep interactions with chests, shrines, etc. working, the mod does not disable
+  `InteractionDriver`; it only removes its handler from
+  `OutlineHighlight.onPreRenderOutlineHighlight` while the outline is turned off.
+
+## Building from source
+
+Requires .NET SDK 8 or newer. Run commands from the `FreeCam` folder.
+
+```powershell
+dotnet build -c Debug
+```
+
+The Debug build automatically copies `FreeCam.dll` and `FreeCam.pdb` into the r2modman
+profile `FreeCam Dev` if it exists. The path can be changed with the `ProfileDir` property;
+disable copying with `-p:DeployToProfile=false`.
+
+The Release build produces `bin/Release/FreeCam.dll`. The Thunderstore package is built and
+published with [thunderstore-cli](https://github.com/thunderstore-io/thunderstore-cli)
+(`dotnet tool install -g tcli`); package settings live in `thunderstore.toml`, the icon is
+`thunderstore/icon.png`:
+
+```powershell
+dotnet build -c Release -p:DeployToProfile=false
+tcli build                      # verify the package: build/Nisile-FreeCam-1.0.0.zip
+tcli publish --token <token>    # or set TCLI_AUTH_TOKEN
+```
+
+The token is a team service account token from Thunderstore
+(`Settings → Teams → Nisile → Service Accounts`). For every release, bump the version in
+`FreeCam.csproj`, `FreeCamPlugin.cs` and `thunderstore.toml`, and add a changelog entry.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
+
+---
+
+# FreeCam (Русский)
+
 Свободная камера для Risk of Rain 2: фото, осмотр уровней и съёмка без потери FPS.
 
 Мод не создаёт вторую камеру и не добавляет лишних проходов рендера. Он перехватывает
@@ -15,7 +147,7 @@
 
 - Свободный полёт камеры: движение, ускорение, чувствительность, FOV и крен.
 - Автоматическая заморозка мира при включении FreeCam в одиночной игре и покадровый шаг.
-- Блокировка управления персонажем и скрытие HUD/прицела, пока камера активна.
+- Блокировка управления персонажем и возможность скрыть HUD/прицел, пока камера активна.
 - Отключение затухания моделей рядом с камерой — персонаж не исчезает вблизи.
 - Переключатель обводки интерактивных объектов рядом с игроком.
 - Переключатель спавна мобов через штатный конвар `director_combat_disable`.
@@ -119,7 +251,8 @@ tcli publish --token <токен>    # или переменная окруже�
 
 Токен — это сервисный аккаунт команды из настроек Thunderstore
 (`Settings → Teams → Nisile → Service Accounts`). При каждом релизе обновляйте версию
-в `FreeCam.csproj`, `FreeCamPlugin.cs` и `thunderstore.toml`.
+в `FreeCam.csproj`, `FreeCamPlugin.cs` и `thunderstore.toml` и добавляйте запись в
+`CHANGELOG.md`.
 
 ## Лицензия
 

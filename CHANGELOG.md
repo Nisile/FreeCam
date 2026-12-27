@@ -1,6 +1,27 @@
 # Changelog
 
-## 1.0.0 — 27.12.2026
+## 1.0.0 — 2026-12-27
+
+First public release.
+
+- Free camera built on the game's own camera (`CameraRigController.SetOverrideCam` +
+  `ICameraStateProvider`) — no second camera and no extra render passes.
+- Movement: `WASD`, `Space`/`E` up, `Ctrl`/`Q` down, `Shift` to boost, `Shift` + scroll for
+  speed, `Alt` + scroll for FOV, `R` + mouse to roll, `F` to reset roll.
+- Blocks player input and hides the HUD/crosshair while FreeCam is active.
+- Disables character fade near the camera.
+- Automatic world freeze when FreeCam is enabled (singleplayer), manual freeze with `F7`
+  and single-frame step with `Right Arrow`.
+- Interactable outline toggle (`Up Arrow`).
+- Monster spawn toggle (`Down Arrow`) via the `director_combat_disable` convar.
+- Photo chroma key: `F9` places/removes a flat screen, `F10` cycles five colours.
+- Compact debug overlay (`F8`).
+- Keybinds and settings via the config file; with RiskOfOptions installed, also via the
+  in-game Mod Options menu.
+
+### Русский
+
+**1.0.0 — 27.12.2026**
 
 Первый публичный релиз.
 
