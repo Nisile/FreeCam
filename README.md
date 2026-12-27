@@ -35,11 +35,9 @@ stays the same as in normal play.
 
 ## Installation
 
-**Via Thunderstore / r2modman (recommended):** find FreeCam on Thunderstore and install it
-into your profile — the BepInExPack dependency is installed automatically.
-
-**Manually:** copy `FreeCam.dll` to `BepInEx/plugins/FreeCam/FreeCam.dll` in your profile
-(or in the game folder with BepInEx).
+FreeCam is distributed only via Thunderstore. Find FreeCam on Thunderstore and install it
+into your profile with r2modman / Thunderstore Mod Manager (or the website's install
+button) — the BepInExPack dependency is installed automatically.
 
 After launch, the BepInEx log should contain `FreeCam 1.0.0 loaded`.
 
@@ -97,33 +95,6 @@ menu and changes apply immediately.
   `InteractionDriver`; it only removes its handler from
   `OutlineHighlight.onPreRenderOutlineHighlight` while the outline is turned off.
 
-## Building from source
-
-Requires .NET SDK 8 or newer. Run commands from the `FreeCam` folder.
-
-```powershell
-dotnet build -c Debug
-```
-
-The Debug build automatically copies `FreeCam.dll` and `FreeCam.pdb` into the r2modman
-profile `FreeCam Dev` if it exists. The path can be changed with the `ProfileDir` property;
-disable copying with `-p:DeployToProfile=false`.
-
-The Release build produces `bin/Release/FreeCam.dll`. The Thunderstore package is built and
-published with [thunderstore-cli](https://github.com/thunderstore-io/thunderstore-cli)
-(`dotnet tool install -g tcli`); package settings live in `thunderstore.toml`, the icon is
-`thunderstore/icon.png`:
-
-```powershell
-dotnet build -c Release -p:DeployToProfile=false
-tcli build                      # verify the package: build/Nisile-FreeCam-1.0.0.zip
-tcli publish --token <token>    # or set TCLI_AUTH_TOKEN
-```
-
-The token is a team service account token from Thunderstore
-(`Settings → Teams → Nisile → Service Accounts`). For every release, bump the version in
-`FreeCam.csproj`, `FreeCamPlugin.cs` and `thunderstore.toml`, and add a changelog entry.
-
 ## License
 
 MIT — see [LICENSE](LICENSE).
@@ -165,11 +136,9 @@ MIT — see [LICENSE](LICENSE).
 
 ## Установка
 
-**Через Thunderstore / r2modman (рекомендуется):** найдите FreeCam на Thunderstore и
-установите в нужный профиль — зависимость BepInExPack подтянется автоматически.
-
-**Вручную:** скопируйте `FreeCam.dll` в `BepInEx/plugins/FreeCam/FreeCam.dll` профиля
-(или в папку игры с BepInEx).
+Мод распространяется только через Thunderstore. Найдите FreeCam на Thunderstore и
+установите в нужный профиль через r2modman / Thunderstore Mod Manager (или кнопкой
+установки на сайте) — зависимость BepInExPack подтянется автоматически.
 
 После запуска в логе BepInEx должно появиться `FreeCam 1.0.0 loaded`.
 
@@ -225,34 +194,6 @@ MIT — see [LICENSE](LICENSE).
 - Чтобы interaction-обводка не ломала взаимодействие с сундуками, алтарями и т. п.,
   мод не выключает `InteractionDriver`, а лишь убирает его обработчик из
   `OutlineHighlight.onPreRenderOutlineHighlight` на время, пока обводка выключена.
-
-## Сборка из исходников
-
-Нужен .NET SDK 8 или новее. Команды выполняются из папки `FreeCam`.
-
-```powershell
-dotnet build -c Debug
-```
-
-Debug-сборка автоматически копирует `FreeCam.dll` и `FreeCam.pdb` в профиль r2modman
-`FreeCam Dev`, если он существует. Путь меняется свойством `ProfileDir`, отключить
-копирование можно флагом `-p:DeployToProfile=false`.
-
-Release-сборка собирает `bin/Release/FreeCam.dll`. Пакет для Thunderstore собирается и
-публикуется через [thunderstore-cli](https://github.com/thunderstore-io/thunderstore-cli)
-(`dotnet tool install -g tcli`); настройки пакета лежат в `thunderstore.toml`, иконка —
-в `thunderstore/icon.png`:
-
-```powershell
-dotnet build -c Release -p:DeployToProfile=false
-tcli build                      # проверить пакет: build/Nisile-FreeCam-1.0.0.zip
-tcli publish --token <токен>    # или переменная окружения TCLI_AUTH_TOKEN
-```
-
-Токен — это сервисный аккаунт команды из настроек Thunderstore
-(`Settings → Teams → Nisile → Service Accounts`). При каждом релизе обновляйте версию
-в `FreeCam.csproj`, `FreeCamPlugin.cs` и `thunderstore.toml` и добавляйте запись в
-`CHANGELOG.md`.
 
 ## Лицензия
 

@@ -4,6 +4,4 @@ obj/
 .vs/
 .idea/
 *.zip
-
-# tcli build output (thunderstore.toml)
 build/
