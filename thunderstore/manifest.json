@@ -1,0 +1,9 @@
+{
+  "name": "FreeCam",
+  "version_number": "1.0.0",
+  "website_url": "https://github.com/Nisile/FreeCam",
+  "description": "Lightweight free camera that reuses the game camera instead of rendering a second one, so it costs no extra FPS. Freeze time, step frames, toggle outlines and mob spawns, hide the HUD, and place a chroma-key backdrop for photos.",
+  "dependencies": [
+    "bbepis-BepInExPack-5.4.2122"
+  ]
+}
